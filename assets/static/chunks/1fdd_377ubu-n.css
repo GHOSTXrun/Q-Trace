@@ -350,3 +350,17 @@ main > div > header.divide-x + .grid > aside > .shrink-0 li > .truncate {
   .q-trace-intro { grid-template-columns: minmax(0, 1fr); }
 }
 
+
+.q-trace-ca {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin-top: 1rem;
+  padding: .4rem .85rem;
+  border: 1px solid var(--brand-accent);
+  background: var(--paper-2);
+  color: var(--brand-accent);
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: default;
+}
