@@ -103,6 +103,7 @@ main > div > header.divide-x .tabular-nums {
 main > div > header.divide-x + .grid {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--layout-gap);
+  align-items: start;
   padding: 0;
 }
 
@@ -135,7 +136,6 @@ main > div > header.divide-x + .grid section > div:first-child.border-b .label:f
     align-items: start;
   }
 
-  main > div > header.divide-x + .grid > section:first-child { max-height: 32rem; }
 }
 
 @media (min-width: 75rem) {
@@ -148,11 +148,6 @@ main > div > header.divide-x + .grid section > div:first-child.border-b .label:f
   }
 }
 
-@media (min-width: 75rem) and (min-height: 46rem) {
-  main > div:has(> header.divide-x) {
-    height: calc(100dvh - 3.5625rem);
-  }
-}
 
 /* Documentation, architecture and prompt reference */
 main > .mx-auto {
@@ -290,14 +285,30 @@ main > div > header.divide-x + .grid > aside { grid-area: sidebar; }
       "chain chain chain"
       "events workbench sidebar";
     grid-template-columns: minmax(12rem, 17%) minmax(0, 1fr) minmax(14rem, 19%);
-    grid-template-rows: auto minmax(0, 1fr);
   }
 }
 
-@media (min-width: 75rem) and (min-height: 46rem) {
-  main > div > header.divide-x + .grid > :nth-child(2) > section:last-child {
-    min-height: 0;
-  }
+/* Let vertical console panels flow with the document. */
+main > div > header.divide-x + .grid > section:first-child,
+main > div > header.divide-x + .grid > :nth-child(2) > section:last-child > .overflow-y-auto {
+  max-height: none;
+}
+
+main > div > header.divide-x + .grid > section:first-child > .overflow-y-auto,
+main > div > header.divide-x + .grid > :nth-child(2) > section:last-child > .overflow-y-auto,
+main > div > header.divide-x + .grid > aside,
+main > div > header.divide-x + .grid > aside > .shrink-0 > section > .overflow-y-auto {
+  overflow: visible;
+}
+
+main > div > header.divide-x + .grid > aside > .shrink-0 {
+  height: auto;
+}
+
+main > div > header.divide-x + .grid > section:first-child button > .truncate,
+main > div > header.divide-x + .grid > aside > .shrink-0 li > .truncate {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Project introduction on the console home page. */
@@ -339,6 +350,3 @@ main > div > header.divide-x + .grid > aside { grid-area: sidebar; }
   .q-trace-intro { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (min-width: 75rem) and (max-height: 54rem) {
-  main > div:has(> .q-trace-intro) { min-height: 50rem; }
-}
