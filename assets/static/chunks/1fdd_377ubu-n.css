@@ -364,3 +364,68 @@ main > div > header.divide-x + .grid > aside > .shrink-0 li > .truncate {
   font-weight: 700;
   cursor: default;
 }
+
+/* Transaction diagram alongside the project introduction. */
+.q-trace-flow {
+  display: grid;
+  align-content: center;
+  align-self: stretch;
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+
+.q-trace-flow figcaption {
+  color: var(--brand-accent);
+  font: 700 .875rem/1.4 ui-monospace, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.q-trace-flow ol {
+  display: grid;
+  gap: .8rem;
+  margin-block: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.q-trace-flow li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+}
+
+.q-trace-flow li + li::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 1.375rem;
+  height: .8rem;
+  border-left: 1px dashed var(--brand-accent);
+}
+
+.q-trace-flow-mark {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 1px solid var(--brand-accent);
+  background: var(--panel);
+  color: var(--brand-accent);
+  font: 700 1.25rem/1 ui-monospace, monospace;
+}
+
+.q-trace-flow strong, .q-trace-flow small { display: block; }
+.q-trace-flow strong { font-size: 1rem; line-height: 1.4; }
+.q-trace-flow small { color: var(--ink-2); font-size: .875rem; }
+.q-trace-flow a { color: var(--brand-accent); font-size: .875rem; text-decoration: underline; }
+
+@media (min-width: 64rem) {
+  .q-trace-intro { grid-template-columns: auto minmax(0, 1fr) minmax(16rem, .55fr); }
+  .q-trace-flow { grid-column: auto; }
+}
