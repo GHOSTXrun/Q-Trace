@@ -1,4 +1,4 @@
-Q-CHAIN PUBLIC FRONTEND
+Q-Trace Public Frontend
 
 Console                 index.html
 Chain & build details   chain/index.html
