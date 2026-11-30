@@ -299,3 +299,46 @@ main > div > header.divide-x + .grid > aside { grid-area: sidebar; }
     min-height: 0;
   }
 }
+
+/* Project introduction on the console home page. */
+.q-trace-intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  flex: none;
+  border: 1px solid var(--rule);
+  border-inline-start: 2px solid var(--brand-accent);
+  background: var(--panel);
+  margin-bottom: var(--layout-gap, 1rem);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.q-trace-intro img {
+  width: clamp(4.5rem, 11vw, 9rem);
+  height: auto;
+}
+
+.q-trace-intro h1 {
+  font-family: var(--font-display), monospace;
+  font-size: clamp(1.875rem, 4vw, 3.375rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  color: var(--brand-accent);
+}
+
+.q-trace-intro p {
+  max-width: 64ch;
+  margin-top: .65rem;
+  font: 1rem/1.7 system-ui, sans-serif;
+  color: var(--ink-2);
+}
+
+@media (max-width: 34rem) {
+  .q-trace-intro { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 75rem) and (max-height: 54rem) {
+  main > div:has(> .q-trace-intro) { min-height: 50rem; }
+}
